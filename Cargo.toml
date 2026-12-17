@@ -13,6 +13,7 @@ name = "zed_narra"
 publish = false
 readme = "README.md"
 repository = "https://github.com/mzwing/zed-narra"
+rust-version = "1.90"
 version = "0.1.0"
 
 [lib]
