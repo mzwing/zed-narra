@@ -1,0 +1,111 @@
+[package]
+authors = ["mzwing"]
+autobenches = false
+autobins = false
+autoexamples = false
+autotests = false
+categories = ["development-tools", "text-editors"]
+description = "Narra language support for Zed"
+edition = "2024"
+keywords = ["narra", "zed"]
+license = "MIT"
+name = "zed_narra"
+publish = false
+readme = "README.md"
+repository = "https://github.com/mzwing/zed-narra"
+version = "0.1.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+zed_extension_api = "0.7.0"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = "symbols"
+
+[lints.rust]
+ambiguous_negative_literals = "warn"
+closure_returning_async_block = "warn"
+deref_into_dyn_supertrait = "warn"
+ffi_unwind_calls = "warn"
+future_incompatible = { level = "warn", priority = -1 }
+let_underscore = { level = "warn", priority = -1 }
+linker_info = "warn"
+macro_use_extern_crate = "warn"
+meta_variable_misuse = "warn"
+missing_abi = "warn"
+missing_copy_implementations = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+missing_unsafe_on_extern = "deny"
+non_ascii_idents = "deny"
+nonstandard_style = { level = "warn", priority = -1 }
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+refining_impl_trait = { level = "warn", priority = -1 }
+rust_2018_idioms = { level = "warn", priority = -1 }
+rust_2024_compatibility = { level = "warn", priority = -1 }
+single_use_lifetimes = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+unit_bindings = "warn"
+unnameable_types = "warn"
+unreachable_pub = "warn"
+unsafe_attr_outside_unsafe = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+unused = { level = "warn", priority = -1 }
+unused_crate_dependencies = "warn"
+unused_import_braces = "warn"
+unused_lifetimes = "warn"
+unused_macro_rules = "warn"
+unused_qualifications = "warn"
+
+[lints.rustdoc]
+all = { level = "warn", priority = -1 }
+
+[lints.clippy]
+cargo = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+as_pointer_underscore = "warn"
+as_underscore = "warn"
+assertions_on_result_states = "warn"
+clone_on_ref_ptr = "warn"
+dbg_macro = "warn"
+deref_by_slicing = "warn"
+empty_drop = "warn"
+empty_enum_variants_with_brackets = "warn"
+empty_structs_with_brackets = "warn"
+lossy_float_literal = "warn"
+missing_assert_message = "warn"
+# zed_extension_api transitively depends on both syn 2 and syn 3
+multiple_crate_versions = "allow"
+multiple_unsafe_ops_per_block = "warn"
+needless_raw_strings = "warn"
+pointer_format = "warn"
+# Conflicts with rustc unreachable_pub for crate-internal items in private modules
+redundant_pub_crate = "allow"
+redundant_type_annotations = "warn"
+renamed_function_params = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+same_name_method = "warn"
+semicolon_outside_block = "warn"
+str_to_string = "warn"
+tests_outside_test_module = "warn"
+todo = "warn"
+try_err = "warn"
+undocumented_unsafe_blocks = "warn"
+uninhabited_references = "warn"
+unnecessary_safety_comment = "warn"
+unnecessary_safety_doc = "warn"
+unneeded_field_pattern = "warn"
+unseparated_literal_suffix = "warn"
+unwrap_used = "warn"

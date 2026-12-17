@@ -1,0 +1,33 @@
+[unstable]
+checksum-freshness = true
+fine-grain-locking = true
+gc = true
+profile-hint-mostly-unused = true
+profile-rustflags = true
+rustc-unicode = true
+rustdoc-depinfo = true
+rustdoc-mergeable-info = true
+
+[build]
+rustflags = ["-Z", "unstable-options", "--jobs-frontend=0"]
+
+[profile.dev.package.serde_json]
+hint-mostly-unused = true
+
+[profile.dev.package.syn]
+hint-mostly-unused = true
+
+[profile.dev.package.wasm-encoder]
+hint-mostly-unused = true
+
+[profile.dev.package.wasmparser]
+hint-mostly-unused = true
+
+[profile.dev.package.wit-component]
+hint-mostly-unused = true
+
+[profile.dev.package.wit-parser]
+hint-mostly-unused = true
+
+[profile.release]
+rustflags = ["-Z", "mir-opt-level=3"]
