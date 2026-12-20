@@ -9,9 +9,8 @@ inputs:
         follows: nixpkgs
   tree-sitter-narra:
     url: github:mzwing/tree-sitter-narra
-    inputs:
-      nixpkgs:
-        follows: nixpkgs
+  nox:
+    url: github:mzwing/nox
 
 nixpkgs:
   allow_unfree: true

@@ -3,13 +3,13 @@ name = "Narra"
 version = "0.1.0"
 schema_version = 1
 authors = ["mzwing"]
-description = "Narra language support: tree-sitter highlighting and the narrac language server"
+description = "Narra language support: tree-sitter highlighting and the nox language server"
 repository = "https://github.com/mzwing/zed-narra"
 
 [grammars.narra]
 repository = "https://github.com/mzwing/tree-sitter-narra"
-rev = "2518f8b42e925fb4de6d7773236a708934ddfc1d"
+rev = "57453a03c8285707d0e381d20c2eaaf0042efa96"
 
-[language_servers.narrac]
-name = "narrac"
+[language_servers.nox]
+name = "nox"
 languages = ["Narra"]

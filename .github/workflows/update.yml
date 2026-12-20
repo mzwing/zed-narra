@@ -1,0 +1,57 @@
+name: Update lock files
+
+on:
+  schedule:
+    # nur-packages' update (08:23) pushes its lock within ~10 min; its build, which triggers nix-config's update, runs ~1 h
+    - cron: "38 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-lockfiles
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update lock files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Nix
+        uses: mzwing/nix-actions/nix/setup@master
+        with:
+          install-devenv: 'true'
+
+      - name: Update devenv inputs
+        run: devenv update
+
+      - name: Update flake inputs
+        run: nix flake update
+
+      # Matching nixpkgs shares derivations and cache entries with nur-packages
+      - name: Pin nixpkgs to nur-packages'
+        run: |
+          node="$(curl -fsSL https://raw.githubusercontent.com/mzwing/nur-packages/main/flake.lock | jq .nodes.nixpkgs)"
+          jq --indent 2 --argjson node "${node}" '.nodes.nixpkgs = $node' flake.lock >flake.lock.new
+          mv flake.lock.new flake.lock
+
+      # extension.toml and highlights.scm must match the locked tree-sitter-narra input
+      - name: Sync grammar revision and highlights
+        shell: devenv shell -- bash -eo pipefail {0}
+        run: |
+          sed -i -E "s/^rev = \"[0-9a-f]+\"$/rev = \"${TREE_SITTER_NARRA_REV}\"/" extension.toml
+          cp "${TREE_SITTER_NARRA_SRC}/queries/highlights.scm" languages/narra/highlights.scm
+          bash scripts/lint/queries.sh
+
+      - name: Commit and push changes
+        uses: mzwing/nix-actions/git/commit-and-push@master
+        with:
+          paths: devenv.lock flake.lock extension.toml languages/narra/highlights.scm
+          message: "chore: update lockfile"
+          trigger-workflow: build.yml
+          github-token: ${{ github.token }}

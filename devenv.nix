@@ -34,6 +34,7 @@ in {
     pkgs.shfmt
     pkgs.statix
     pkgs.tree-sitter
+    inputs.nox.packages.${pkgs.stdenv.hostPlatform.system}.nox
   ];
 
   scripts.lint.exec = ''
@@ -54,6 +55,7 @@ in {
     rustc --version
     rust-analyzer --version
     tree-sitter --version
+    nox --help >/dev/null
     cargo test --locked
     cargo build --release --target wasm32-wasip2 --locked
     lint

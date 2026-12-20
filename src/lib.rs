@@ -1,6 +1,6 @@
 //! Zed extension for the Narra programming language
 
-mod narrac;
+mod nox;
 
 use zed_extension_api::{self as zed, LanguageServerId, Result};
 
@@ -16,7 +16,7 @@ impl zed::Extension for NarraExtension {
         language_server_id: &LanguageServerId,
         worktree: &zed::Worktree,
     ) -> Result<zed::Command> {
-        narrac::command_for_worktree(language_server_id, worktree)
+        nox::command_for_worktree(language_server_id, worktree)
     }
 
     fn language_server_initialization_options(
@@ -24,7 +24,7 @@ impl zed::Extension for NarraExtension {
         language_server_id: &LanguageServerId,
         worktree: &zed::Worktree,
     ) -> Result<Option<zed::serde_json::Value>> {
-        Ok(narrac::settings_for_worktree(language_server_id, worktree)?.initialization_options)
+        Ok(nox::settings_for_worktree(language_server_id, worktree)?.initialization_options)
     }
 
     fn language_server_workspace_configuration(
@@ -32,7 +32,7 @@ impl zed::Extension for NarraExtension {
         language_server_id: &LanguageServerId,
         worktree: &zed::Worktree,
     ) -> Result<Option<zed::serde_json::Value>> {
-        Ok(narrac::settings_for_worktree(language_server_id, worktree)?.settings)
+        Ok(nox::settings_for_worktree(language_server_id, worktree)?.settings)
     }
 }
 

@@ -61,6 +61,9 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock', 'devenv.lock') }}
           restore-keys: ${{ runner.os }}-cargo-
 
+      - name: Check flake
+        run: nix flake check --no-write-lock-file --print-build-logs
+
       - name: Lint
         run: lint
 

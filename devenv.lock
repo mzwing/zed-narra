@@ -17,6 +17,23 @@
         "type": "github"
       }
     },
+    "narra-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797299354,
+        "narHash": "sha256-PzB2WGh8r+9x5pjPEzD6JMIHA3cnmwTzkwa2n8BJKG4=",
+        "owner": "lxsmnsyc",
+        "repo": "narra",
+        "rev": "1c1b4dfd5251bd0357f6a7a82a0a992f49454edc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lxsmnsyc",
+        "ref": "v0.3.3",
+        "repo": "narra",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "inputs": {
         "nixpkgs-src": "nixpkgs-src"
@@ -53,10 +70,62 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1797227151,
+        "narHash": "sha256-ngcVGdmNiR216ZvosPOuNyeOrzyBwdx9WIrsmA9M+b8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "72a34294124e3cd4456561593ca31c92dfe2faa2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nox": {
+      "inputs": {
+        "narra-src": "narra-src",
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1797787961,
+        "narHash": "sha256-mjI3QLT10PG8Pwpjs4PVSldirV9fY6TBOG+AsvqmpL8=",
+        "owner": "mzwing",
+        "repo": "nox",
+        "rev": "32c0be29b2ace9fcb030ef9c9e3caf54d2d0a17d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mzwing",
+        "repo": "nox",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "devenv": "devenv",
         "nixpkgs": "nixpkgs",
+        "nox": "nox",
         "rust-overlay": "rust-overlay",
         "tree-sitter-narra": "tree-sitter-narra"
       }
@@ -83,16 +152,14 @@
     },
     "tree-sitter-narra": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797537517,
-        "narHash": "sha256-v8hCA8lFcV7cErFmO/RruqTogM7QyL7kbYAfl6atb0M=",
+        "lastModified": 1797798588,
+        "narHash": "sha256-o8DtWMSbwHiSpGZ8hKhItI8NSPSM7R9BcYkVuWffT1A=",
         "owner": "mzwing",
         "repo": "tree-sitter-narra",
-        "rev": "2518f8b42e925fb4de6d7773236a708934ddfc1d",
+        "rev": "57453a03c8285707d0e381d20c2eaaf0042efa96",
         "type": "github"
       },
       "original": {

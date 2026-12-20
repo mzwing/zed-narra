@@ -3,8 +3,8 @@ use std::collections::HashMap;
 use zed_extension_api::settings::{CommandSettings, LspSettings};
 use zed_extension_api::{self as zed, LanguageServerId, Result};
 
-const LANGUAGE_SERVER_ID: &str = "narrac";
-const DEFAULT_BINARY: &str = "narrac";
+const LANGUAGE_SERVER_ID: &str = "nox";
+const DEFAULT_BINARY: &str = "nox";
 const DEFAULT_ARGS: &[&str] = &["lsp"];
 
 pub(crate) fn settings_for_worktree(
@@ -48,8 +48,7 @@ where
         .map(str::to_owned)
         .or_else(|| which(DEFAULT_BINARY))
         .ok_or_else(|| {
-            "narrac not found on PATH; install Narra from https://github.com/lxsmnsyc/narra"
-                .to_owned()
+            "nox not found on PATH; install nox from https://github.com/mzwing/nox".to_owned()
         })?;
     let args = binary_settings
         .and_then(|settings| settings.arguments.clone())
@@ -94,11 +93,11 @@ mod tests {
     fn default_command_uses_which_and_lsp_subcommand() -> Result<()> {
         let base_env = vec![("PATH".to_owned(), "/usr/bin".to_owned())];
         let command = resolve_command(None, base_env.clone(), |binary| {
-            (binary == "narrac").then(|| "/nix/store/narra/bin/narrac".to_owned())
+            (binary == "nox").then(|| "/nix/store/nox/bin/nox".to_owned())
         })?;
 
         assert_eq!(
-            command.command, "/nix/store/narra/bin/narrac",
+            command.command, "/nix/store/nox/bin/nox",
             "binary path should come from which"
         );
         assert_eq!(
@@ -117,10 +116,10 @@ mod tests {
     #[test]
     fn missing_binary_without_override_returns_error() -> Result<()> {
         let Err(err) = resolve_command(None, Vec::new(), |_| None) else {
-            return Err("expected missing narrac error".to_owned());
+            return Err("expected missing nox error".to_owned());
         };
         assert!(
-            err.contains("narrac not found on PATH"),
+            err.contains("nox not found on PATH"),
             "unexpected error: {err}"
         );
 
@@ -130,7 +129,7 @@ mod tests {
     #[test]
     fn binary_settings_override_path_args_and_env() -> Result<()> {
         let settings = CommandSettings {
-            path: Some("/custom/narrac".to_owned()),
+            path: Some("/custom/nox".to_owned()),
             arguments: Some(vec!["lsp".to_owned(), "--full".to_owned()]),
             env: Some(HashMap::from([
                 ("EXISTING".to_owned(), "updated".to_owned()),
@@ -150,10 +149,7 @@ mod tests {
             !which_called,
             "which should not run when binary.path is configured"
         );
-        assert_eq!(
-            command.command, "/custom/narrac",
-            "configured path should win"
-        );
+        assert_eq!(command.command, "/custom/nox", "configured path should win");
         assert_eq!(
             command.args,
             vec!["lsp".to_owned(), "--full".to_owned()],
@@ -181,11 +177,11 @@ mod tests {
         };
 
         let command = resolve_command(Some(&settings), Vec::new(), |_| {
-            Some("/usr/local/bin/narrac".to_owned())
+            Some("/usr/local/bin/nox".to_owned())
         })?;
 
         assert_eq!(
-            command.command, "/usr/local/bin/narrac",
+            command.command, "/usr/local/bin/nox",
             "empty configured path should fall back to which"
         );
 
@@ -193,8 +189,8 @@ mod tests {
     }
 
     #[test]
-    fn ensure_server_id_validates_narrac() -> Result<()> {
-        ensure_server_id("narrac")?;
+    fn ensure_server_id_validates_nox() -> Result<()> {
+        ensure_server_id("nox")?;
         let Err(err) = ensure_server_id("other") else {
             return Err("expected unknown language server error".to_owned());
         };
