@@ -8,7 +8,7 @@ repository = "https://github.com/mzwing/zed-narra"
 
 [grammars.narra]
 repository = "https://github.com/mzwing/tree-sitter-narra"
-rev = "e7878bbcf5051a00e07a98ebb5b8ddeb4afe4369"
+rev = "a30c5cc06bf4dcc0e8f9080949a5ef09d97636db"
 
 [language_servers.nox]
 name = "nox"
