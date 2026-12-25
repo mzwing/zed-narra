@@ -23,13 +23,15 @@ in {
       "rust-analyzer"
       "rust-src"
     ];
-    wild.enable = pkgs.stdenv.hostPlatform.isLinux;
+    mold.enable = pkgs.stdenv.hostPlatform.isLinux;
   };
 
   packages = [
     pkgs.actionlint
     pkgs.alejandra
+    pkgs.cargo-nextest
     pkgs.deadnix
+    pkgs.sccache
     pkgs.shellcheck
     pkgs.shfmt
     pkgs.statix
@@ -53,6 +55,8 @@ in {
 
   enterTest = ''
     rustc --version
+    cargo nextest --version
+    sccache --version
     rust-analyzer --version
     tree-sitter --version
     nox --help >/dev/null
